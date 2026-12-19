@@ -1,0 +1,8 @@
+title: Name of your song
+date: 2026-12-20
+image: images/your-cover.jpg
+link: https://open.spotify.com/track/your-song-link
+
+Write the story of the song here. This is the first paragraph.
+
+Leave a blank line between paragraphs. Everything under the first blank line is your blog post.
