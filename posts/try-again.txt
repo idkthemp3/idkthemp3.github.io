@@ -1,0 +1,6 @@
+title: try again
+date: 2026-12-20
+image: images/try-again.jpg
+link: https://open.spotify.com/track/2gHQJZmpjtVzLEiWcwVjPZ?si=a4ee2acc6f7e4846
+
+idk. - try again
