@@ -79,22 +79,10 @@ h1{background:linear-gradient(120deg,#e4edf0 35%,#6fd3e3 50%,#e4edf0 65%);backgr
 @media (prefers-reduced-motion: reduce){h1,.portrait{animation:none}}
 section[aria-labelledby]{background:rgba(6,15,20,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:1.6rem;margin-bottom:2rem}
 section[aria-labelledby]>:last-child{margin-bottom:0!important}
-.glows{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.glows i{position:absolute;border-radius:50%;will-change:transform}
-.glows i:nth-child(1){width:42vmax;height:42vmax;left:-16vmax;top:6vh;background:radial-gradient(circle,rgba(31,163,184,.38),rgba(31,163,184,0) 68%);animation:g1 26s ease-in-out infinite alternate}
-.glows i:nth-child(2){width:34vmax;height:34vmax;right:-14vmax;top:34vh;background:radial-gradient(circle,rgba(111,211,227,.30),rgba(111,211,227,0) 68%);animation:g2 32s ease-in-out infinite alternate}
-.glows i:nth-child(3){width:38vmax;height:38vmax;left:-12vmax;bottom:-14vmax;background:radial-gradient(circle,rgba(31,163,184,.30),rgba(31,163,184,0) 68%);animation:g3 38s ease-in-out infinite alternate}
-.glows i:nth-child(4){width:28vmax;height:28vmax;right:-8vmax;bottom:2vh;background:radial-gradient(circle,rgba(111,211,227,.24),rgba(111,211,227,0) 68%);animation:g4 30s ease-in-out infinite alternate}
-@keyframes g1{to{transform:translate(7vmax,16vh) scale(1.18)}}
-@keyframes g2{to{transform:translate(-6vmax,-14vh) scale(1.12)}}
-@keyframes g3{to{transform:translate(9vmax,-12vh) scale(1.2)}}
-@keyframes g4{to{transform:translate(-5vmax,-10vh) scale(1.15)}}
-@media (prefers-reduced-motion: reduce){.glows i{animation:none}}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><img src="images/banner.jpg" alt=""><img class="b2" src="images/banner.jpg" alt=""></div>
-<div class="glows" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <main>
   <div id="home">
   <section class="hero">
