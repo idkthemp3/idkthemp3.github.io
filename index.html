@@ -154,7 +154,8 @@ section[aria-labelledby]>:last-child{margin-bottom:0!important}
 (async()=>{
 const $=s=>document.querySelector(s);
 const list=$('#songs-list'),empty=$('#songs-empty'),view=$('#post'),home=$('#home');
-let posts=[];
+let posts=[],savedY=0,inPost=false;
+history.scrollRestoration='manual';
 const fl=document.querySelector('.flip');if(fl)fl.addEventListener('click',()=>{const on=fl.classList.toggle('on');fl.setAttribute('aria-pressed',on)});
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const okImg=u=>typeof u==='string'&&/^images\/[\w.\- ]+$/.test(u);
@@ -177,8 +178,10 @@ function render(){
 function route(){
   const m=location.hash.match(/^#song-([a-z0-9-]+)$/);
   const p=m&&posts.find(x=>x.id===m[1]);
+  if(p&&!inPost)savedY=window.scrollY;
   home.hidden=!!p;view.hidden=!p;
-  if(!p)return;
+  if(!p){if(inPost){inPost=false;requestAnimationFrame(()=>window.scrollTo(0,savedY))}return}
+  inPost=true;
   view.replaceChildren();
   const back=el('a','back','← All songs');back.href='#songs';
   view.append(back,el('h2',null,p.title||'Untitled'));
@@ -189,7 +192,7 @@ function route(){
   if(okLink(p.link)){const a=el('div','actions'),l=el('a','btn main','Listen to this song');l.href=p.link;l.target='_blank';l.rel='noopener';a.append(l);view.append(a)}
   window.scrollTo(0,0);
 }
-addEventListener('hashchange',()=>{route();if(location.hash==='#songs'){home.hidden=false;view.hidden=true;$('#songs').scrollIntoView()}});
+addEventListener('hashchange',route);
 try{
   const names=await (await fetch('posts.json',{cache:'no-cache'})).json();
   const out=await Promise.all(names.map(async n=>{try{const r=await fetch('posts/'+encodeURIComponent(n),{cache:'no-cache'});return r.ok?parse(n,await r.text()):null}catch(e){return null}}));
